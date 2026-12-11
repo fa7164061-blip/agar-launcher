@@ -7,8 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q AgarLauncher.zip
-      - run: sed -i 's/LAYOUT_FULL_SCREEN/LAYOUT_FULLSCREEN/' AgarLauncher/app/src/main/java/com/example/agarlauncher/MainActivity.kt
+      - run: for f in *.zip; do unzip -q -o "$f"; done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
